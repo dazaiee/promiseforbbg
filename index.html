@@ -1,0 +1,83 @@
+<!--
+  💗 Promise Jar – Run Instructions
+  ──────────────────────────────────
+  1. Open index.html directly in any modern browser.
+     Works fully offline – no build step or server needed.
+  2. Optional: append ?name=YourName to customise the header.
+  3. Progress is saved in localStorage. Use the reset link to clear.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A promise jar – tap the jar to pull out a folded slip with a sweet promise." />
+    <title>Promise Jar 💗</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="scene" aria-hidden="true">
+        <div class="scene__bg"></div>
+    </div>
+
+    <!-- Canvas: Fireflies + Stars -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__card">
+            <h1 class="header__title" id="header-name">For My Love 💗</h1>
+            <p class="header__subtitle">A jar of promises I'll keep, always.</p>
+        </div>
+        <button class="btn-toggle" id="btn-motion" type="button" aria-pressed="false" title="Toggle reduced motion">🌙
+            Reduce motion</button>
+    </header>
+
+    <!-- Jar Area -->
+    <section class="jar-area" aria-label="Promise jar">
+        <div class="jar-wrap">
+            <div class="jar-lid" aria-hidden="true"></div>
+            <button class="jar-btn" id="jar-btn" type="button" aria-label="Tap the jar to pull out a promise">
+                <div class="jar-hearts" id="jar-hearts" aria-hidden="true"></div>
+            </button>
+        </div>
+        <div class="jar-info">
+            <p class="jar-progress" id="jar-progress">Promises kept: 0/12</p>
+            <button class="jar-reset" id="jar-reset" type="button">Reset progress</button>
+        </div>
+    </section>
+
+    <!-- Slip Overlay (dims background) -->
+    <div class="slip-overlay" id="slip-overlay"></div>
+
+    <!-- Slip Stage (the animated slip lives here) -->
+    <div class="slip-stage" id="slip-stage" role="dialog" aria-modal="true" aria-label="Promise slip">
+        <!-- Slip element is created dynamically by script.js -->
+    </div>
+
+    <!-- Orientation Overlay -->
+    <div class="rotate-overlay" id="rotate-overlay" role="alertdialog" aria-label="Rotate device suggestion">
+        <div class="rotate-overlay__card">
+            <div class="rotate-overlay__icon" aria-hidden="true">📱</div>
+            <p class="rotate-overlay__title">Rotate your phone for the best view 💫</p>
+            <p class="rotate-overlay__sub">This jar looks prettiest in landscape.</p>
+            <div class="rotate-overlay__actions">
+                <button class="rotate-btn" id="rotate-continue" type="button">Continue anyway</button>
+                <label class="rotate-check">
+                    <input type="checkbox" id="rotate-remember" /> Don't show again
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" aria-hidden="true">Tap the jar… 💗</footer>
+
+    <script src="./script.js" defer></script>
+</body>
+
+</html>
